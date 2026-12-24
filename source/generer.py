@@ -2,6 +2,7 @@
 
 Dans page.html, chaque texte est écrit [[français||anglais]]. Après une modification : python source/generer.py
 """
+import hashlib
 import re
 from pathlib import Path
 
@@ -56,9 +57,17 @@ page = (ICI / "page.html").read_text(encoding="utf-8")
 for marque, fichier in (("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
     f = ICI / fichier
     page = page.replace(f"<!--{marque}-->", f.read_text(encoding="utf-8").strip() if f.exists() else "")
-logo = (SITE / "images/logo.svg").read_text(encoding="utf-8").strip().replace('xmlns="http://www.w3.org/2000/svg" ', 'aria-hidden="true" ').replace("#111", "var(--encre)").replace("#fff", "var(--fond)")
+logo = (SITE / "images/logo.svg").read_text(encoding="utf-8").strip().replace('xmlns="http://www.w3.org/2000/svg" ', 'width="30" height="30" aria-hidden="true" ').replace("#111", "var(--encre)").replace("#fff", "var(--fond)")
 page = page.replace("<!--LOGO-->", logo).replace("<!--COURBE-->", courbe()).replace("<!--LANGUES-->", langues()).replace("<!--CERTIFICATS-->", certificats())
 page = page.replace("<!--GRILLE-->", re.sub(r"<style>.*?</style>", "", (SITE / "images/mots-croises.svg").read_text(encoding="utf-8")).replace("<svg", '<svg class="grille"', 1))
+
+
+def version(m):
+    """Ajoute l'empreinte du fichier à son adresse : le navigateur recharge ce qui a changé."""
+    return f'{m[1]}?v={hashlib.md5((SITE / m[1][2:]).read_bytes()).hexdigest()[:8]}"'
+
+
+page = re.sub(r'(@@(?:style\.css|js/[\w-]+\.js|images/[\w-]+\.\w+))(?:\?v=\w+)?"', version, page)
 
 for langue, racine, sortie in ((1, "", "index.html"), (2, "../", "en/index.html")):
     # Apostrophes courbes, et espaces insécables devant la ponctuation française
