@@ -56,7 +56,8 @@ page = (ICI / "page.html").read_text(encoding="utf-8")
 for marque, fichier in (("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
     f = ICI / fichier
     page = page.replace(f"<!--{marque}-->", f.read_text(encoding="utf-8").strip() if f.exists() else "")
-page = page.replace("<!--COURBE-->", courbe()).replace("<!--LANGUES-->", langues()).replace("<!--CERTIFICATS-->", certificats())
+logo = (SITE / "images/logo.svg").read_text(encoding="utf-8").strip().replace('xmlns="http://www.w3.org/2000/svg" ', 'aria-hidden="true" ').replace("#111", "var(--encre)").replace("#fff", "var(--fond)")
+page = page.replace("<!--LOGO-->", logo).replace("<!--COURBE-->", courbe()).replace("<!--LANGUES-->", langues()).replace("<!--CERTIFICATS-->", certificats())
 page = page.replace("<!--GRILLE-->", re.sub(r"<style>.*?</style>", "", (SITE / "images/mots-croises.svg").read_text(encoding="utf-8")).replace("<svg", '<svg class="grille"', 1))
 
 for langue, racine, sortie in ((1, "", "index.html"), (2, "../", "en/index.html")):
