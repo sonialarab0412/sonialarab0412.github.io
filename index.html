@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonia Larab, informatique et intelligence artificielle</title>
+<meta name="description" content="Étudiante en L3 informatique à Sorbonne Université et apprentie chez Vanderlande. Mes projets en intelligence artificielle, Python, Java et développement web, avec des démos à essayer.">
+<meta property="og:title" content="Sonia Larab">
+<meta property="og:description" content="Informatique et intelligence artificielle">
+<meta property="og:image" content="https://sonialarab0412.github.io/images/partage.png">
+<meta property="og:url" content="https://sonialarab0412.github.io/">
+<link rel="alternate" hreflang="fr" href="https://sonialarab0412.github.io/">
+<link rel="alternate" hreflang="en" href="https://sonialarab0412.github.io/en/">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<header>
+  <a class="logo" href="./" aria-label="Sonia Larab">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--encre)"/><path fill="var(--fond)" d="M11.97 23.5C15.55 23.5 17.73 21.77 17.73 18.97C17.73 16.79 16.36 15.51 13.26 14.86L11.86 14.56C10.08 14.17 9.35 13.67 9.35 12.77C9.35 11.71 10.4 10.97 11.88 10.97C13.44 10.97 14.47 11.82 14.57 13.19H17.38C17.29 10.27 15.22 8.5 11.87 8.5C8.56 8.5 6.35 10.28 6.35 12.92C6.35 15 7.75 16.33 10.62 16.96L12.15 17.29C14 17.69 14.76 18.23 14.76 19.17C14.76 20.3 13.66 21.03 11.99 21.03C10.12 21.03 9 20.1 8.96 18.5H6.07C6.07 21.66 8.24 23.5 11.97 23.5Z"/><rect class="curseur" x="19.33" y="20.80" width="6.6" height="2.5" fill="var(--fond)"/></svg><span>Sonia Larab</span>
+  </a>
+  <nav>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+    <a class="langue" href="en/" lang="en">English</a>
+  </nav>
+</header>
+
+<main>
+<div class="accueil">
+  <div class="texte">
+    <h1>Sonia Larab</h1>
+    <p>Je suis en L3 informatique à Sorbonne Université, en alternance chez Vanderlande. J’y construis un assistant IA qui répond aux questions de l’équipe à partir de ses documents.</p>
+    <p class="gris">Je cherche un master en intelligence artificielle, en alternance, pour septembre 2027.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#projets">Voir les projets</a>
+      <a class="bouton" href="cv-sonia-larab.pdf">Mon CV en PDF</a>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="reseau">
+      <canvas id="dessin" width="560" height="560" role="img" aria-label="Zone de dessin : tracez un chiffre avec la souris ou le doigt"></canvas>
+      <svg id="schema" viewBox="0 0 462 340" role="img" aria-label="Schéma du réseau de neurones et des dix réponses possibles"></svg>
+    </div>
+    <div class="bas">
+      <p>Dessinez un chiffre. Un réseau de neurones codé avec NumPy, sans bibliothèque d’IA, le lit en direct dans votre navigateur. <span id="lu" aria-live="polite" data-phrase="Lu : # (%% %)."></span></p>
+      <div class="petits"><button class="bouton" id="effacer" type="button">Effacer</button><button class="bouton" id="exemple" type="button">Exemple</button></div>
+    </div>
+  </div>
+</div>
+
+<section class="projets" id="projets">
+  <h2>Projets</h2>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Assistant IA interne</h3>
+      <p>Mon projet d’alternance : un prototype qui répond aux questions de l’équipe à partir de ses propres documents. Je construis toute la chaîne, de la lecture des fichiers à la réponse, et je compare plusieurs modèles de langue, par API et en local.</p>
+      <p class="mono">Python, LlamaIndex, RAG, API de LLM</p>
+      <p class="gris">Le code appartient à l’entreprise, il n’est donc pas publié.</p>
+    </div>
+    <ol class="chaine" style="list-style:none;margin:0;padding:0">
+      <li><b>Documents</b><span>lus et nettoyés</span></li>
+      <li><b>Passages</b><span>découpés</span></li>
+      <li><b>Vecteurs</b><span>rangés dans une base</span></li>
+      <li><b>Recherche</b><span>des passages utiles</span></li>
+      <li><b>Réponse</b><span>avec ses sources</span></li>
+    </ol>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Réseau de neurones sans framework</h3>
+      <p>C’est lui qui lit vos dessins en haut de la page. Il reconnaît 98,9 % des 10 000 chiffres manuscrits du jeu de test. La rétropropagation et l’optimiseur Adam sont écrits à la main, et le gradient est vérifié par différences finies.</p>
+      <p class="mono">Python, NumPy, JavaScript</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/reseau-de-neurones-numpy">Code sur GitHub</a></p>
+    </div>
+    <figure>
+      <ul class="rates"><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABD0lEQVR4XmP8z4AbMOGRo5UkC5Kdvc0fpXc/O8vAECsJFf0PAz8jmJiYmPi4mJiYjB9BBBGSX9VBkhCwBSKJ8ApXoTkbv7l561J2hE1wY////7/t8P//v7SZmOyfoxsLAX/nMzExnYRyUHT+//9/DhMTk+4T7JKvTJiY0n/DrELV+cyGiUnvBdwZqJJTmJjYoY5B9ef///8vazCxNyE5nxESn9/fMjAwHEn5zsDpD/FlpA+IBCs84ocIHSYmJhZOzj64sUd5UOTy5iJ7hR0qp9b3CQT+onhFVzF0z34mJqZLyGEJi5Vnd/9/jGVSqvmJTfL///8bmZha0KQQ8WnPmnkBt6QKhtR/WCBgB+QnagAIIIBgaRgdwwAAAABJRU5ErkJggg==" width="84" height="84" alt=""><span><b>7</b>, lu 2</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABB0lEQVR4XmP8z4AbMOGRo6KkLmMqkkX/UUA9CyPTergImoNe/mUQ1kRoRdG4kI2RMR4hgiJ5XY6R0fwudskfNoyMTBOQjELS+ceMkZEx7v/f3sybUAUIyR/BjIyMYW//dzIyWqBLfitlZGS0ePN/Fxsjozm6ZBwjIyPfsf/31BkZGcvQJDeJMTLy7P3/M5yRkZFRa/lPsDTMTmlGRu49//+3geQYGRlTkCUvcjIyLvj1axMXVFIOWfIKTBQC+BagGGsMFQYBp/AzEBfB7HxoC5WViFjzDxZI8ED4dUUZJF3xCnvwuTAyMvp/Q44lRHz+eMHAIJvBiZLgECqXyEbBQhwKGAcg3QIAr1VdRNpSAlYAAAAASUVORK5CYII=" width="84" height="84" alt=""><span><b>4</b>, lu 6</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAAzElEQVR4XmP8z4AbMOGRo5bkQyYmpulI9rAg28nIyMDAiCRAJQdVo/kLxdgPDAwKnjjsvHGDgYFXHln3fwTYwsTEtAeJ/x/Z2F4GBgEhFGuRVMozMcUga/yPHAj//jOgxhGyJBMjSvhgxMrvP3jsZDqCbCmyg7yZmJgccEm+9GBi4t/6///fhx3fwGqQdf7/4MjE5FFxvJBJ6w6m5P/vLkxMDFxMTI0Qw1F0/v//aqU+IxNT3A+IJCNG0px+70OKOcRDmJI4ogwDkJ+GAGyXyT2kMg+aAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>6</b>, lu 1</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA9klEQVR4XmP8z4AbMOGRo5UkC9TOF2GHmRi6hRg8JJAd8R8C9rMwsbCwsDAZTbj/GSr0/z8j1CsPFjEwHDrI8I+JgcEvNgCmG67s///z4hDtiTAxJMl2IxawZPoRDMnDDExMTEwJpUgmIXQmgjUhS/3/D/MKBMyVSFDA4pX/HRCvmGE19v+ChUEsLEz8G5Bkkb3y//9sBiamJQhZVMn/YiwswghZNMnzyiwsLHCtaJL/zyBLIntlwyaG/19RUgbC+vtMTEzgYIILIaUhiQSQDBOTGEIzkrcOCIMCXuUCdgd5gSSzcfjzuR2TxEJEQoCnBKyA/EQNAG0xXMQy6pFIAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>3</b>, lu 5</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA1UlEQVR4XmP8z4AbMOGRo4Pkvw2Mdp9QnfAfDi4zMTEtRnD////PglC6iWHVtQAcOj+Kyz9H0ff/P8Kfe16nSKB5GjkQXmIECNykB0Kan9GMRXKtI9MRsORmj8dQRUiSr5li/v7///+WsuIPTMkvTEy9//8fUmA6BzMdSeefxUys5uasTGV/sEj+/1MhLszElAGXQ9YJAm9U2WcgnIxkLAi8UnJE8g5aSrj3wAkpJNAkt6MEErpOhijcOvkYViDrRQ3O6wKGSPGGZqxGDf8zhFZG2iRqACMDH4b6U6kLAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>9</b>, lu 4</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA20lEQVR4XmP8z4AbMOGRo5NkPROj5HWEM/7DwMVOaS92ZiYmJh24EEIyhQkKNDEl57LAJOMxJfdxQyTFqr9hMdYLIqn8GC6HZOccqLEmj7DofCsDk4XrRYStkAs3g6WHEAPDuTlwjyJs+H/u6Of/lzPEmDgnQQWRJSFglyiTDJSJGWWujnBTMSUfHMUt+b3/OZaAh4DveUxMTLoYDjqU3PvkyWEfJiYm1hUYkgGwgGcqgHkP4RVpqCSL8nVMSTmIJHMFIlgY4en2wlaGGy/vJ0gmIRyLkMQCyE/UAFKDK63HDTGOAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>5</b>, lu 3</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABKUlEQVR4XmP8z4AbMOGRo5UkC8zOn+cZGBgYzVGd8B8MjhWrM4KAyysIHwLAkn9qecBSjIyMxhiS+YxMooKV8ytTeRiZ29B07ubz3vpCeuP////vyDCKIRkMMta57Nv/Pcycn/7/f8fJyOhe+xLZzscgjhWjk1uuJsTe48gOAoEH3GAJyR4DRkbNQ0iuBYNNbIyMjLbn//9cwsHoii55ho1x+a+/INGNjIwnEf4EgwZGrT8Q1g8TxgpUyTdSjIdhrnRkVEOVfMDIuBcqeZuLkRFV8qs+oxvYxv9rNRjRJf/PY2Tc9ez//3db1BgZWfvRHPSMi5GRydtbEuTbUnSv/F/KCY0Z1vzPGJL/zxaBZRNgofefETlp/lt+jYM/UogZlhxQJNEBjdItAIZSXRHyzuGlAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>8</b>, lu 3</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAABAUlEQVR4XmP8z4AbMOGRGwySn+LZL57ZfA/myv8oYCkj6zElxn6oGKpkBwvj5JWMjAewSZ7jZCz5FsqY9huL5EVRxklfv2swHoHZhGTsJVHGwu//2xmVf2FKftdlDPj5/7Qw4yq4E+E6v3gymv/5/0mRMfwvXJIF5qXlOxhimRkiHzCYHWdQlIKKwpS9s2HklpdnYQQB1TcQUUZ4fP7ZVPzmKwODhIckg6EvO0QrcgBNY2Rp+4QkgCLJwtiHEpjIkp1MLl9wSd5jZjyNGg0InZ9UGdsRXgQDhGQeIx8swDGC7wY3xz1UQ///hyfNld9zFTGSKUz1AnN0fcghhAXgTfEAw8eQyHroF+sAAAAASUVORK5CYII=" width="84" height="84" alt=""><span><b>4</b>, lu 9</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA4klEQVR4XmP8z4AbMOGRQ5G8ylaFqhRZ592/jLglTzC44pb8zMCCW/IQpzKa8/7DwSFGVwQHDJAcdIgxFd1fcMVPZJx/4dR56KkrK5pOhLFHGJwwQgtm0hshWzRDkRy070MIZjBDlf/UYYM75+OcGV/BwjDJ/UyaMFN3cjIy5aJIRjMx7YHINgsyMTLFoEh+U2KM/QASOc0qq8yg/ABF8v95aUbJvsM/vrszibOb3IUYggihb20m7Ez8fEzsXnNhTkMK+P//bxw+PA1qHZpOCPidLdgMDwxGqqQ+DEB0uiVNJwAtYw69IyvuTAAAAABJRU5ErkJggg==" width="84" height="84" alt=""><span><b>6</b>, lu 4</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA70lEQVR4XmP8z4AbMOGRGxSS3zebMfr/hbnyPwq4Gc3ExMQ0ByrGguKVytnvQfwHWHTe0+ANbmYSN2B6CtWJZOx9FeH9U5mYzkXafMeQfKAuuKdRQnLra5EomDMQOouYJI1ZRM/9X8cUjylpwcTEpHH5/38e7kvYJA0Xfvv//wFnF9xzCK+s/SnCy8DAsPunLMJ3qIHwfy0D7w24EJrkNyumVIRyNMlGJs1nuCS7WFW2ItmDrPPrUl4OWJiDAZLk704mpvko7kNIfotk4pqL6na45EM9FkdYbKCH0BkJpgY0LyPsXOV1/A+GJCPZKR4AvW2h3ewnKnQAAAAASUVORK5CYII=" width="84" height="84" alt=""><span><b>9</b>, lu 7</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAA0UlEQVR4XmP8z4AbMOGRo4bkZ+ncexArFsFtgtt5mf/mRwaGJ78ZGOIQzvgPAx8+Hfr///Pf//+n3YEJMWJ45f0rdZhWTK+s0z8Mk2RB8+fX1N/LTHBJ/nvG4MMG1wB3EAS8ZFT6ARdCt/MUgwc7Fq9AgDnvTYRZaDpvMIarITkRzU6hDUgCqJKfZqcgK0aVPMF4G1kSxc6LDAwiyIGCEkIPPquihhiyMRu4DqC4D1nypq3ZPxRJJGMmCFzSYESNB4TSfYzsu1B9jRnZSIBG6RYApFoH8wybGG0AAAAASUVORK5CYII=" width="84" height="84" alt=""><span><b>7</b>, lu 1</span></li><li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAApUlEQVR4XmP8z4AbMOGRo4tkq99LVCf8R4CtrEyS15H4/5ElA5gUGU1wSL7hiP7MKPwZSRZJ51Gma/8ZmTYiSbIgXLDuP+981PBCktzGaPuIkRHZuUjBl+5vONOF4RGyLLLr/v9PZipDEsAI+NtIOtEl/yM7CV0SxUV0is//b38jnItmpyrjkek4JW8zMMzEKWnLxsCPFAqowfdfU/EuQoSRNokaADntqS3eGrEMAAAAAElFTkSuQmCC" width="84" height="84" alt=""><span><b>9</b>, lu 1</span></li></ul>
+      <figcaption>Quelques-unes des 110 images sur lesquelles il se trompe encore.</figcaption>
+    </figure>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Assistant de cours</h3>
+      <p>On pose une question, il retrouve le bon passage dans huit fiches de cours et cite sa source. Sur 51 questions de test, le bon passage est dans les trois premiers 96 % du temps.</p>
+      <p>Essayez : la recherche par mots en commun (BM25) tourne ici, dans la page.</p>
+      <p class="mono">Python, BM25, LSA, API de LLM</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/assistant-de-cours">Code sur GitHub</a></p>
+    </div>
+    <div class="cours">
+      <form id="cours"><input id="question" type="search" value="Comment éviter un interblocage ?" aria-label="Votre question" autocomplete="off"><button class="bouton plein" type="submit">Chercher</button></form>
+      <div class="idees" lang="fr"><button type="button">Quelle est la différence entre un processus et un thread ?</button><button type="button">À quoi sert un index ?</button><button type="button">Comment savoir si un modèle surapprend ?</button></div>
+      <div id="reponse" lang="fr" aria-live="polite" data-suite="Ensuite :" data-rien="Rien trouvé dans les fiches. Elles parlent de systèmes, réseaux, bases de données, algorithmique, probabilités et apprentissage automatique."></div>
+    </div>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Planify</h3>
+      <p>Un agenda en ligne avec prise de rendez-vous : on partage un lien, et chacun réserve un créneau libre sans créer de compte.</p>
+      <p>Projet à quatre, en deuxième année. J’ai fait l’inscription et la connexion, les menus, et les e-mails de confirmation et de rappel.</p>
+      <p class="mono">Vue.js, TypeScript, Node.js, Express, PostgreSQL, Docker</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/planify">Code sur GitHub</a></p>
+    </div>
+    <div class="cadre"><img src="images/planify.png" width="1500" height="1087" alt="L’agenda de Planify, vue de la semaine"></div>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Solveur de mots croisés</h3>
+      <p>Il a rempli cette grille de 124 mots en deux secondes, avec un dictionnaire de 323 000 mots. À chaque lettre posée, il écarte les mots devenus impossibles, et il revient en arrière quand il est bloqué.</p>
+      <p class="mono">Java, propagation de contraintes</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/mots-croises">Code sur GitHub</a></p>
+    </div>
+    <img src="images/mots-croises.svg" width="602" height="602" style="max-width:520px;width:100%;height:auto" alt="Grille de mots croisés remplie par le programme">
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Mon Master en chiffres</h3>
+      <p>J’ai analysé les données ouvertes du ministère sur les masters d’informatique. En deux ans, les candidatures ont augmenté de 69 %, et les places de 4 %.</p>
+      <p class="mono">Python, Matplotlib, API du ministère</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/mon-master-en-chiffres">Code sur GitHub</a></p>
+    </div>
+    <figure>
+      <svg class="courbe" viewBox="0 0 410 284" role="img" aria-label="De 2024 à 2026, les candidatures passent de 121 053 à 204 913 et les places de 6 150 à 6 368"><line class="axe" x1="14" x2="286" y1="252" y2="252"/><path class="c" d="M14 226.0 L150 140.2 L286 45.9"/><text class="fort bleu" x="300" y="47.9">+69 %</text><text x="300" y="64.9">candidatures</text><path class="p" d="M14 226.0 L150 226.6 L286 216.8"/><text class="fort" x="300" y="218.8">+4 %</text><text x="300" y="235.8">places</text><text x="14" y="276" text-anchor="start">2024</text><text x="150" y="276" text-anchor="middle">2025</text><text x="286" y="276" text-anchor="middle">2026</text></svg>
+      <figcaption>Masters d’informatique en France : de 121 053 à 204 913 candidatures, et de 6 150 à 6 368 places.</figcaption>
+    </figure>
+  </article>
+<article class="projet">
+    <div class="texte">
+      <h3>Restaurant kabyle</h3>
+      <p>Le site d’un restaurant fictif : la carte, les commandes, les réservations, et un espace pour le restaurant. J’avais fait une première version en HTML et CSS en 2024. Je l’ai terminée avec un serveur et une base de données.</p>
+      <p class="mono">Node.js, Express, SQLite, JavaScript</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/restaurant-kabyle">Code sur GitHub</a></p>
+    </div>
+    <div class="cadre"><img src="images/restaurant.png" width="1280" height="860" alt="La carte du restaurant et le panier"></div>
+  </article>
+  <ul class="autres">
+    <li><h3>Gestion d’une université</h3><div><p>Mon premier projet objet : facultés, étudiants, notes et moyennes, avec une interface graphique.</p><p class="mono" style="margin-top:8px">Python, PyQt5 &nbsp; <a href="https://github.com/sonialarab0412/gestion-universite">Code</a></p></div></li>
+    <li><h3>TP de programmation objet</h3><div><p>Expressions mathématiques qui se dérivent et se simplifient toutes seules, et multi-ensembles.</p><p class="mono" style="margin-top:8px">Java, JUnit &nbsp; <a href="https://github.com/sonialarab0412/tp-java-poo">Code</a></p></div></li>
+  </ul>
+</section>
+
+<section id="parcours" class="parcours">
+  <div>
+    <h2 style="margin-bottom:36px">Parcours</h2>
+    <div class="bloc"><h3>Compétences</h3>
+      <p>Python, Java, C, C++, JavaScript, TypeScript, R, Bash</p>
+      <p>RAG, LlamaIndex, bases vectorielles, API de LLM, NumPy, Jupyter, PostgreSQL</p>
+      <p>Vue.js, Node.js, Express, HTML, CSS</p>
+      <p>Git, Docker, Jira, Confluence, LaTeX, Figma</p></div>
+    <div class="bloc"><h3>Langues</h3><p>Arabe et kabyle (C2), français et anglais (C1), turc (B1)</p></div>
+    <div class="bloc"><h3>Certifications</h3>
+      <p>AI Foundations <span class="gris">OpenAI, 2026</span></p>
+      <p>Programming with Python <span class="gris">BrainerX, 2024</span></p>
+      <p>HTML5 et CSS3 <span class="gris">Udemy, 2024</span></p>
+      <p>Website creation <span class="gris">Udemy, 2024</span></p>
+      <p>Computer science basics <span class="gris">BrainerX, 2023</span></p></div>
+  </div>
+  <ol class="etapes" style="list-style:none;margin:0;padding:0">
+    <li><span class="mono">depuis sept. 2026</span><div><h3>Vanderlande</h3><p class="gris">IT Engineering Apprentice, en alternance</p></div></li>
+    <li><span class="mono">2026 – 2027</span><div><h3>Sorbonne Université</h3><p class="gris">Licence 3 Informatique, parcours DANT, en alternance</p></div></li>
+    <li><span class="mono">juin 2026</span><div><h3>Stage d’initiation à la recherche</h3><p class="gris">Mathématiques, avec la SMF, à Besançon</p></div></li>
+    <li><span class="mono">2024 – 2026</span><div><h3>Université Paris Cité</h3><p class="gris">L1 et L2 mathématiques et informatique. 18,58/20 en L1 (3e sur 352), puis mention Bien dans les deux licences.</p></div></li>
+    <li><span class="mono">2023 – 2024</span><div><h3>ENSIA, Alger</h3><p class="gris">École nationale supérieure en intelligence artificielle. Responsable RH du club GDG, hackathon AI Fest.</p></div></li>
+    <li><span class="mono">2023</span><div><h3>Baccalauréat mathématiques</h3><p class="gris">18,99/20, 5e au niveau national dans la filière, en Algérie</p></div></li>
+  </ol>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <img class="photo" src="images/sonia.jpg" width="264" height="264" alt="Portrait de Sonia Larab">
+  <div>
+    <a class="mail" href="mailto:sonia.larab@outlook.fr">sonia.larab@outlook.fr</a>
+    <ul>
+      <li><a href="https://github.com/sonialarab0412">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/sonia-larab-080639292/">LinkedIn</a></li>
+      <li><a href="cv-sonia-larab.pdf">CV</a></li>
+      <li><a href="https://github.com/sonialarab0412/sonialarab0412.github.io">Code de ce site</a></li>
+    </ul>
+  </div>
+</footer>
+</div>
+<script src="js/modele.js"></script>
+<script src="js/reseau.js"></script>
+<script src="js/exemples.js"></script>
+<script src="js/chiffre.js"></script>
+<script src="js/passages.js"></script>
+<script src="js/cours.js"></script>
+</body>
+</html>

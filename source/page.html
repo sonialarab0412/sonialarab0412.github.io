@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="[[fr||en]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Sonia Larab, informatique et intelligence artificielle||Sonia Larab, computer science and artificial intelligence]]</title>
+<meta name="description" content="[[Étudiante en L3 informatique à Sorbonne Université et apprentie chez Vanderlande. Mes projets en intelligence artificielle, Python, Java et développement web, avec des démos à essayer.||Third-year computer science student at Sorbonne Université and apprentice at Vanderlande. My projects in artificial intelligence, Python, Java and web development, with live demos.]]">
+<meta property="og:title" content="Sonia Larab">
+<meta property="og:description" content="[[Informatique et intelligence artificielle||Computer science and artificial intelligence]]">
+<meta property="og:image" content="https://sonialarab0412.github.io/images/partage.png">
+<meta property="og:url" content="https://sonialarab0412.github.io/[[||en/]]">
+<link rel="alternate" hreflang="fr" href="https://sonialarab0412.github.io/">
+<link rel="alternate" hreflang="en" href="https://sonialarab0412.github.io/en/">
+<link rel="icon" href="@@images/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="@@images/logo.png">
+<link rel="stylesheet" href="@@style.css">
+</head>
+<body>
+<div class="page">
+
+<header>
+  <a class="logo" href="[[@@||@@en/]]" aria-label="Sonia Larab">
+    <!--LOGO--><span>Sonia Larab</span>
+  </a>
+  <nav>
+    <a href="#projets">[[Projets||Projects]]</a>
+    <a href="#parcours">[[Parcours||Background]]</a>
+    <a href="#contact">Contact</a>
+    <a class="langue" href="[[@@en/||@@]]" lang="[[en||fr]]">[[English||Français]]</a>
+  </nav>
+</header>
+
+<main>
+<div class="accueil">
+  <div class="texte">
+    <h1>Sonia Larab</h1>
+    <p>[[Je suis en L3 informatique à Sorbonne Université, en alternance chez Vanderlande. J'y construis un assistant IA qui répond aux questions de l'équipe à partir de ses documents.||I am a third-year computer science student at Sorbonne Université, on a work-study contract at Vanderlande. There, I am building an AI assistant that answers the team's questions from its own documents.]]</p>
+    <p class="gris">[[Je cherche un master en intelligence artificielle, en alternance, pour septembre 2027.||I am looking for a work-study master's degree in artificial intelligence, starting in September 2027.]]</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#projets">[[Voir les projets||See my projects]]</a>
+      <a class="bouton" href="@@cv-sonia-larab.pdf">[[Mon CV en PDF||My CV (PDF, in French)]]</a>
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="reseau">
+      <canvas id="dessin" width="560" height="560" role="img" aria-label="[[Zone de dessin : tracez un chiffre avec la souris ou le doigt||Drawing area: draw a digit with your mouse or finger]]"></canvas>
+      <svg id="schema" viewBox="0 0 462 340" role="img" aria-label="[[Schéma du réseau de neurones et des dix réponses possibles||Diagram of the neural network and its ten possible answers]]"></svg>
+    </div>
+    <div class="bas">
+      <p>[[Dessinez un chiffre. Un réseau de neurones codé avec NumPy, sans bibliothèque d'IA, le lit en direct dans votre navigateur.||Draw a digit. A neural network written with NumPy, without any AI library, reads it live in your browser.]] <span id="lu" aria-live="polite" data-phrase="[[Lu : # (%% %).||Read: # (%%%).]]"></span></p>
+      <div class="petits"><button class="bouton" id="effacer" type="button">[[Effacer||Clear]]</button><button class="bouton" id="exemple" type="button">[[Exemple||Example]]</button></div>
+    </div>
+  </div>
+</div>
+
+<section class="projets" id="projets">
+  <h2>[[Projets||Projects]]</h2>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Assistant IA interne||In-house AI assistant]]</h3>
+      <p>[[Mon projet d'alternance : un prototype qui répond aux questions de l'équipe à partir de ses propres documents. Je construis toute la chaîne, de la lecture des fichiers à la réponse, et je compare plusieurs modèles de langue, par API et en local.||My work-study project: a prototype that answers the team's questions from its own documents. I build the whole chain, from reading files to writing the answer, and I compare several language models, through APIs and running locally.]]</p>
+      <p class="mono">Python, LlamaIndex, RAG, [[API de LLM||LLM APIs]]</p>
+      <p class="gris">[[Le code appartient à l'entreprise, il n'est donc pas publié.||The code belongs to the company, so it is not public.]]</p>
+    </div>
+    <ol class="chaine" style="list-style:none;margin:0;padding:0">
+      <li><b>[[Documents||Documents]]</b><span>[[lus et nettoyés||read and cleaned]]</span></li>
+      <li><b>[[Passages||Passages]]</b><span>[[découpés||split up]]</span></li>
+      <li><b>[[Vecteurs||Vectors]]</b><span>[[rangés dans une base||stored in a database]]</span></li>
+      <li><b>[[Recherche||Search]]</b><span>[[des passages utiles||for useful passages]]</span></li>
+      <li><b>[[Réponse||Answer]]</b><span>[[avec ses sources||with its sources]]</span></li>
+    </ol>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Réseau de neurones sans framework||Neural network from scratch]]</h3>
+      <p>[[C'est lui qui lit vos dessins en haut de la page. Il reconnaît 98,9 % des 10 000 chiffres manuscrits du jeu de test. La rétropropagation et l'optimiseur Adam sont écrits à la main, et le gradient est vérifié par différences finies.||This is what reads your drawings at the top of the page. It recognises 98.9% of the 10,000 handwritten digits in the test set. Backpropagation and the Adam optimiser are written by hand, and the gradient is checked with finite differences.]]</p>
+      <p class="mono">Python, NumPy, JavaScript</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/reseau-de-neurones-numpy">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <figure>
+      <ul class="rates"><!--RATES--></ul>
+      <figcaption>[[Quelques-unes des 110 images sur lesquelles il se trompe encore.||A few of the 110 images it still gets wrong.]]</figcaption>
+    </figure>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Assistant de cours||Course assistant]]</h3>
+      <p>[[On pose une question, il retrouve le bon passage dans huit fiches de cours et cite sa source. Sur 51 questions de test, le bon passage est dans les trois premiers 96 % du temps.||Ask a question and it finds the right passage in eight sets of course notes, with its source. On 51 test questions, the right passage is in the top three 96% of the time.]]</p>
+      <p>[[Essayez : la recherche par mots en commun (BM25) tourne ici, dans la page.||Try it: the keyword search (BM25) runs right here in the page. The notes are in French.]]</p>
+      <p class="mono">Python, BM25, LSA, [[API de LLM||LLM APIs]]</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/assistant-de-cours">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <div class="cours">
+      <form id="cours"><input id="question" type="search" value="Comment éviter un interblocage ?" aria-label="[[Votre question||Your question]]" autocomplete="off"><button class="bouton plein" type="submit">[[Chercher||Search]]</button></form>
+      <div class="idees" lang="fr"><button type="button">Quelle est la différence entre un processus et un thread ?</button><button type="button">À quoi sert un index ?</button><button type="button">Comment savoir si un modèle surapprend ?</button></div>
+      <div id="reponse" lang="fr" aria-live="polite" data-suite="[[Ensuite :||Then:]]" data-rien="[[Rien trouvé dans les fiches. Elles parlent de systèmes, réseaux, bases de données, algorithmique, probabilités et apprentissage automatique.||Nothing found. The notes cover systems, networks, databases, algorithms, probability and machine learning, in French.]]"></div>
+    </div>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>Planify</h3>
+      <p>[[Un agenda en ligne avec prise de rendez-vous : on partage un lien, et chacun réserve un créneau libre sans créer de compte.||An online calendar with appointment booking: you share a link, and anyone can book a free slot without creating an account.]]</p>
+      <p>[[Projet à quatre, en deuxième année. J'ai fait l'inscription et la connexion, les menus, et les e-mails de confirmation et de rappel.||A team project with three other students, in our second year. I built sign-up and login, the menus, and the confirmation and reminder emails.]]</p>
+      <p class="mono">Vue.js, TypeScript, Node.js, Express, PostgreSQL, Docker</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/planify">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <div class="cadre"><img src="@@images/planify.png" width="1500" height="1087" alt="[[L'agenda de Planify, vue de la semaine||The Planify calendar, week view]]"></div>
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Solveur de mots croisés||Crossword solver]]</h3>
+      <p>[[Il a rempli cette grille de 124 mots en deux secondes, avec un dictionnaire de 323 000 mots. À chaque lettre posée, il écarte les mots devenus impossibles, et il revient en arrière quand il est bloqué.||It filled this 124-word grid in two seconds, using a dictionary of 323,000 French words. After each letter, it rules out the words that no longer fit, and it backtracks when it gets stuck.]]</p>
+      <p class="mono">Java, [[propagation de contraintes||constraint propagation]]</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/mots-croises">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <img src="@@images/mots-croises.svg" width="602" height="602" style="max-width:520px;width:100%;height:auto" alt="[[Grille de mots croisés remplie par le programme||Crossword grid filled by the program]]">
+  </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Mon Master en chiffres||French master's admissions in figures]]</h3>
+      <p>[[J'ai analysé les données ouvertes du ministère sur les masters d'informatique. En deux ans, les candidatures ont augmenté de 69 %, et les places de 4 %.||I analysed the French ministry's open data on computer science master's degrees. In two years, applications rose by 69%, and places by 4%.]]</p>
+      <p class="mono">Python, Matplotlib, [[API du ministère||open data API]]</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/mon-master-en-chiffres">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <figure>
+      <!--COURBE-->
+      <figcaption>[[Masters d'informatique en France : de 121 053 à 204 913 candidatures, et de 6 150 à 6 368 places.||Computer science master's degrees in France: from 121,053 to 204,913 applications, and from 6,150 to 6,368 places.]]</figcaption>
+    </figure>
+  </article>
+<!--RESTAURANT-->
+  <ul class="autres">
+    <li><h3>[[Gestion d'une université||University manager]]</h3><div><p>[[Mon premier projet objet : facultés, étudiants, notes et moyennes, avec une interface graphique.||My first object-oriented project: faculties, students, marks and averages, with a graphical interface.]]</p><p class="mono" style="margin-top:8px">Python, PyQt5 &nbsp; <a href="https://github.com/sonialarab0412/gestion-universite">[[Code||Code]]</a></p></div></li>
+    <li><h3>[[TP de programmation objet||Object-oriented programming labs]]</h3><div><p>[[Expressions mathématiques qui se dérivent et se simplifient toutes seules, et multi-ensembles.||Mathematical expressions that differentiate and simplify themselves, and multisets.]]</p><p class="mono" style="margin-top:8px">Java, JUnit &nbsp; <a href="https://github.com/sonialarab0412/tp-java-poo">Code</a></p></div></li>
+  </ul>
+</section>
+
+<section id="parcours" class="parcours">
+  <div>
+    <h2 style="margin-bottom:36px">[[Parcours||Background]]</h2>
+    <div class="bloc"><h3>[[Compétences||Skills]]</h3>
+      <p>Python, Java, C, C++, JavaScript, TypeScript, R, Bash</p>
+      <p>RAG, LlamaIndex, [[bases vectorielles, API de LLM||vector databases, LLM APIs]], NumPy, Jupyter, PostgreSQL</p>
+      <p>Vue.js, Node.js, Express, HTML, CSS</p>
+      <p>Git, Docker, Jira, Confluence, LaTeX, Figma</p></div>
+    <div class="bloc"><h3>[[Langues||Languages]]</h3><p>[[Arabe et kabyle (C2), français et anglais (C1), turc (B1)||Arabic and Kabyle (C2), French and English (C1), Turkish (B1)]]</p></div>
+    <div class="bloc"><h3>Certifications</h3>
+      <p>AI Foundations <span class="gris">OpenAI, 2026</span></p>
+      <p>Programming with Python <span class="gris">BrainerX, 2024</span></p>
+      <p>HTML5 [[et||and]] CSS3 <span class="gris">Udemy, 2024</span></p>
+      <p>Website creation <span class="gris">Udemy, 2024</span></p>
+      <p>Computer science basics <span class="gris">BrainerX, 2023</span></p></div>
+  </div>
+  <ol class="etapes" style="list-style:none;margin:0;padding:0">
+    <li><span class="mono">[[depuis sept. 2026||since Sept 2026]]</span><div><h3>Vanderlande</h3><p class="gris">[[IT Engineering Apprentice, en alternance||IT Engineering Apprentice]]</p></div></li>
+    <li><span class="mono">2026 – 2027</span><div><h3>Sorbonne Université</h3><p class="gris">[[Licence 3 Informatique, parcours DANT, en alternance||Third year of a bachelor's degree in computer science, work-study]]</p></div></li>
+    <li><span class="mono">[[juin 2026||June 2026]]</span><div><h3>[[Stage d'initiation à la recherche||Introduction to research]]</h3><p class="gris">[[Mathématiques, avec la SMF, à Besançon||Mathematics internship, with the French Mathematical Society, in Besançon]]</p></div></li>
+    <li><span class="mono">2024 – 2026</span><div><h3>Université Paris Cité</h3><p class="gris">[[L1 et L2 mathématiques et informatique. 18,58/20 en L1 (3e sur 352), puis mention Bien dans les deux licences.||First two years in mathematics and computer science. 18.58/20 in the first year (3rd of 352), then honours in both degrees.]]</p></div></li>
+    <li><span class="mono">2023 – 2024</span><div><h3>ENSIA, [[Alger||Algiers]]</h3><p class="gris">[[École nationale supérieure en intelligence artificielle. Responsable RH du club GDG, hackathon AI Fest.||National higher school of artificial intelligence. HR lead of the GDG club, AI Fest hackathon.]]</p></div></li>
+    <li><span class="mono">2023</span><div><h3>[[Baccalauréat mathématiques||High school diploma in mathematics]]</h3><p class="gris">[[18,99/20, 5e au niveau national dans la filière, en Algérie||18.99/20, 5th nationwide in the mathematics track, in Algeria]]</p></div></li>
+  </ol>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <img class="photo" src="@@images/sonia.jpg" width="264" height="264" alt="[[Portrait de Sonia Larab||Portrait of Sonia Larab]]">
+  <div>
+    <a class="mail" href="mailto:sonia.larab@outlook.fr">sonia.larab@outlook.fr</a>
+    <ul>
+      <li><a href="https://github.com/sonialarab0412">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/sonia-larab-080639292/">LinkedIn</a></li>
+      <li><a href="@@cv-sonia-larab.pdf">CV</a></li>
+      <li><a href="https://github.com/sonialarab0412/sonialarab0412.github.io">[[Code de ce site||Source of this site]]</a></li>
+    </ul>
+  </div>
+</footer>
+</div>
+<script src="@@js/modele.js"></script>
+<script src="@@js/reseau.js"></script>
+<script src="@@js/exemples.js"></script>
+<script src="@@js/chiffre.js"></script>
+<script src="@@js/passages.js"></script>
+<script src="@@js/cours.js"></script>
+</body>
+</html>

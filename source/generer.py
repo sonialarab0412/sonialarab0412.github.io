@@ -1,0 +1,40 @@
+"""Fabrique index.html (français) et en/index.html (anglais) à partir de source/page.html.
+
+Dans page.html, chaque texte est écrit [[français||anglais]]. Après une modification : python source/generer.py
+"""
+import re
+from pathlib import Path
+
+ICI = Path(__file__).parent
+SITE = ICI.parent
+
+# Nombre de candidatures et de places, France entière (données ouvertes du ministère)
+ANNEES, CANDIDATURES, PLACES = [2024, 2025, 2026], [121053, 160997, 204913], [6150, 6136, 6368]
+
+
+def courbe():
+    x = [14, 150, 286]
+    y = lambda v, base: 226 - (100 * v / base - 100) * 2.6
+    traces = ""
+    for classe, valeurs, mot in (("c", CANDIDATURES, "[[candidatures||applications]]"), ("p", PLACES, "[[places||places]]")):
+        pts = [(a, y(v, valeurs[0])) for a, v in zip(x, valeurs)]
+        plus, fin = round(100 * valeurs[-1] / valeurs[0] - 100), pts[-1][1]
+        traces += f'<path class="{classe}" d="M' + " L".join(f"{a} {b:.1f}" for a, b in pts) + '"/>'
+        traces += f'<text class="fort{" bleu" if classe == "c" else ""}" x="300" y="{fin + 2:.1f}">[[+{plus} %||+{plus}%]]</text><text x="300" y="{fin + 19:.1f}">{mot}</text>'
+    annees = "".join(f'<text x="{a}" y="276" text-anchor="{"start" if a == 14 else "middle"}">{n}</text>' for a, n in zip(x, ANNEES))
+    return f'<svg class="courbe" viewBox="0 0 410 284" role="img" aria-label="[[De 2024 à 2026, les candidatures passent de 121 053 à 204 913 et les places de 6 150 à 6 368||From 2024 to 2026, applications went from 121,053 to 204,913 and places from 6,150 to 6,368]]"><line class="axe" x1="14" x2="286" y1="252" y2="252"/>{traces}{annees}</svg>'
+
+
+page = (ICI / "page.html").read_text(encoding="utf-8")
+for marque, fichier in (("LOGO", "logo.html"), ("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
+    f = ICI / fichier
+    page = page.replace(f"<!--{marque}-->", f.read_text(encoding="utf-8").strip() if f.exists() else "")
+page = page.replace("<!--COURBE-->", courbe())
+
+for langue, racine, sortie in ((1, "", "index.html"), (2, "../", "en/index.html")):
+    # Apostrophes courbes, et espaces insécables devant la ponctuation française
+    texte = re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: re.sub(r" ([%:;?!])", "\u00a0\\1", m[langue].replace("'", "’")), page, flags=re.S)
+    texte = texte.replace("@@", racine).replace('href=""', 'href="./"')
+    (SITE / sortie).parent.mkdir(exist_ok=True)
+    (SITE / sortie).write_text(texte, encoding="utf-8")
+print("index.html et en/index.html sont à jour")
