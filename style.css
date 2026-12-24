@@ -67,6 +67,7 @@ h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.04em;line-height:1}
 .projets h2{margin-bottom:32px}
 .projet .texte{display:grid;gap:14px;align-content:start}
 .projet .liens{display:flex;gap:18px}
+.quand{color:var(--gris);font-size:16px}.projet .quand{margin-top:-8px}.autres .quand{margin-top:4px}
 .cadre{border:1px solid var(--trait);border-radius:10px;overflow:hidden}
 figure{margin:0}
 figcaption{font-size:14px;color:var(--gris);margin-top:10px}
