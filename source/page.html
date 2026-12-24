@@ -20,9 +20,7 @@
 <div class="page">
 
 <header>
-  <a class="logo" href="[[@@||@@en/]]" aria-label="Sonia Larab">
-    <!--LOGO--><span>Sonia Larab</span>
-  </a>
+  <a class="nom" href="[[@@||@@en/]]">Sonia Larab</a>
   <nav>
     <a href="#parcours">[[Parcours||Background]]</a>
     <a href="#projets">[[Projets||Projects]]</a>
@@ -45,12 +43,13 @@
   </div>
 
   <div class="demo">
+    <p class="essai">[[Dessinez un chiffre, mon réseau de neurones le lit.||Draw a digit, and my neural network reads it.]]</p>
     <div class="reseau">
       <canvas id="dessin" width="560" height="560" role="img" aria-label="[[Zone de dessin : tracez un chiffre avec la souris ou le doigt||Drawing area: draw a digit with your mouse or finger]]"></canvas>
       <svg id="schema" viewBox="0 0 462 340" role="img" aria-label="[[Schéma du réseau de neurones et des dix réponses possibles||Diagram of the neural network and its ten possible answers]]"></svg>
     </div>
     <div class="bas">
-      <p>[[Dessinez un chiffre. Un réseau de neurones codé avec NumPy, sans bibliothèque d'IA, le lit en direct dans votre navigateur.||Draw a digit. A neural network written with NumPy, without any AI library, reads it live in your browser.]] <span id="lu" aria-live="polite" data-phrase="[[Lu : # (%% %).||Read: # (%%%).]]"></span></p>
+      <p><span id="lu" aria-live="polite" data-phrase="[[Lu : # (%% %).||Read: # (%%%).]]"></span> <a href="#reseau">[[Voir le projet||See the project]]</a></p>
       <div class="petits"><button class="bouton" id="effacer" type="button">[[Effacer||Clear]]</button><button class="bouton" id="exemple" type="button">[[Exemple||Example]]</button></div>
     </div>
   </div>
@@ -70,9 +69,9 @@
   <h2 class="suite">[[Compétences||Skills]]</h2>
   <div class="colonnes">
     <div><h3>[[Intelligence artificielle||Artificial intelligence]]</h3><ul><li>RAG</li><li>LlamaIndex</li><li>[[Bases vectorielles||Vector databases]]</li><li>[[API de LLM et modèles locaux||LLM APIs and local models]]</li><li>NumPy, Jupyter</li></ul></div>
-    <div><h3>[[Programmation||Programming]]</h3><ul><li>Python</li><li>Java</li><li>C, C++</li><li>R</li><li>Bash</li></ul></div>
+    <div><h3>[[Programmation||Programming]]</h3><ul><li>Python</li><li>Java</li><li>C, C++</li><li>SQL</li><li>R, Octave</li><li>Bash, PowerShell</li></ul></div>
     <div><h3>Web</h3><ul><li>JavaScript, TypeScript</li><li>Vue.js</li><li>Node.js, Express</li><li>PostgreSQL, SQLite</li><li>HTML, CSS</li></ul></div>
-    <div><h3>[[Outils||Tools]]</h3><ul><li>Git, GitHub, GitLab</li><li>Docker</li><li>Jira, Confluence</li><li>LaTeX</li><li>Figma</li></ul></div>
+    <div><h3>[[Outils||Tools]]</h3><ul><li>Git, GitHub, GitLab</li><li>Linux, Docker</li><li>Jira, Confluence</li><li>Microsoft 365</li><li>LaTeX</li><li>Figma, Canva</li></ul></div>
   </div>
 
   <h2 class="suite">[[Langues||Languages]]</h2>
@@ -102,10 +101,10 @@
     </ol>
   </article>
 
-  <article class="projet">
+  <article class="projet" id="reseau">
     <div class="texte">
       <h3>[[Réseau de neurones sans framework||Neural network from scratch]]</h3>
-      <p class="quand">[[Projet personnel, décembre 2026||Personal project, December 2026]]</p>
+      <p class="quand">[[Projet personnel, hiver 2026||Personal project, winter 2026]]</p>
       <p>[[C'est lui qui lit vos dessins en haut de la page. Il reconnaît 98,9 % des 10 000 chiffres manuscrits du jeu de test. La rétropropagation et l'optimiseur Adam sont écrits à la main, et le gradient est vérifié par différences finies.||This is what reads your drawings at the top of the page. It recognises 98.9% of the 10,000 handwritten digits in the test set. Backpropagation and the Adam optimiser are written by hand, and the gradient is checked with finite differences.]]</p>
       <p class="mono">Python, NumPy, JavaScript</p>
       <p class="liens"><a href="https://github.com/sonialarab0412/reseau-de-neurones-numpy">[[Code sur GitHub||Code on GitHub]]</a></p>
@@ -119,7 +118,7 @@
   <article class="projet">
     <div class="texte">
       <h3>[[Assistant de cours||Course assistant]]</h3>
-      <p class="quand">[[Projet personnel, décembre 2026||Personal project, December 2026]]</p>
+      <p class="quand">[[Projet personnel, hiver 2026||Personal project, winter 2026]]</p>
       <p>[[On pose une question, il retrouve le bon passage dans huit fiches de cours et cite sa source. Sur 51 questions de test, le bon passage est dans les trois premiers 96 % du temps.||Ask a question and it finds the right passage in eight sets of course notes, with its source. On 51 test questions, the right passage is in the top three 96% of the time.]]</p>
       <p>[[Essayez : la recherche par mots en commun (BM25) tourne ici, dans la page.||Try it: the keyword search (BM25) runs right here in the page. The notes are in French.]]</p>
       <p class="mono">Python, BM25, LSA, [[API de LLM||LLM APIs]]</p>
@@ -135,7 +134,7 @@
   <article class="projet">
     <div class="texte">
       <h3>[[Mon Master en chiffres||French master's admissions in figures]]</h3>
-      <p class="quand">[[Projet personnel, décembre 2026||Personal project, December 2026]]</p>
+      <p class="quand">[[Projet personnel, hiver 2026||Personal project, winter 2026]]</p>
       <p>[[J'ai analysé les données ouvertes du ministère sur les masters d'informatique. En deux ans, les candidatures ont augmenté de 69 %, et les places de 4 %.||I analysed the French ministry's open data on computer science master's degrees. In two years, applications rose by 69%, and places by 4%.]]</p>
       <p class="mono">Python, Matplotlib, [[API du ministère||open data API]]</p>
       <p class="liens"><a href="https://github.com/sonialarab0412/mon-master-en-chiffres">[[Code sur GitHub||Code on GitHub]]</a></p>
@@ -152,7 +151,7 @@
       <p class="quand">[[Sorbonne Université, automne 2026||Sorbonne Université, autumn 2026]]</p>
       <p>[[Il a rempli cette grille de 124 mots en deux secondes, avec un dictionnaire de 323 000 mots. À chaque lettre posée, il écarte les mots devenus impossibles, et il revient en arrière quand il est bloqué.||It filled this 124-word grid in two seconds, using a dictionary of 323,000 French words. After each letter, it rules out the words that no longer fit, and it backtracks when it gets stuck.]]</p>
       <p class="mono">Java, [[propagation de contraintes||constraint propagation]]</p>
-      <p class="liens"><a href="https://github.com/sonialarab0412/mots-croises">[[Code sur GitHub||Code on GitHub]]</a></p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/mots-croises">[[Code sur GitHub||Code on GitHub]]</a> <a href="https://github.com/sonialarab0412/tp-java-poo">[[Les autres TP du cours||Other labs from the course]]</a></p>
     </div>
     <!--GRILLE-->
   </article>
@@ -172,11 +171,19 @@
       <figcaption>[[Captures de l'application : l'agenda, puis la page de réservation.||Screenshots of the app: the calendar, then the booking page.]]</figcaption>
     </figure>
   </article>
+
+  <article class="projet">
+    <div class="texte">
+      <h3>[[Gestion d'une université||University manager]]</h3>
+      <p class="quand">[[Formation BrainerX, été 2024||BrainerX course, summer 2024]]</p>
+      <p>[[Mon premier projet en programmation objet : des facultés, des étudiants et leurs notes. Il calcule les moyennes, classe une année et fait passer les étudiants dans la suivante.||My first object-oriented project: faculties, students and their marks. It works out averages, ranks a year group and moves students up to the next one.]]</p>
+      <p class="mono">Python, PyQt5</p>
+      <p class="liens"><a href="https://github.com/sonialarab0412/gestion-universite">[[Code sur GitHub||Code on GitHub]]</a></p>
+    </div>
+    <div class="cadre"><img src="@@images/gestion-universite.png" width="1000" height="460" alt="[[L'interface : facultés, départements, années et étudiants||The interface: faculties, departments, years and students]]"></div>
+  </article>
+
 <!--RESTAURANT-->
-  <ul class="autres">
-    <li><div><h3>[[TP de programmation objet||Object-oriented programming labs]]</h3><p class="quand">[[Sorbonne Université, automne 2026||Sorbonne Université, autumn 2026]]</p></div><div><p>[[Expressions mathématiques qui se dérivent et se simplifient toutes seules, et multi-ensembles.||Mathematical expressions that differentiate and simplify themselves, and multisets.]]</p><p class="mono" style="margin-top:8px">Java, JUnit &nbsp; <a href="https://github.com/sonialarab0412/tp-java-poo">Code</a></p></div></li>
-    <li><div><h3>[[Gestion d'une université||University manager]]</h3><p class="quand">[[Formation BrainerX, juillet 2024||BrainerX course, July 2024]]</p></div><div><p>[[Mon premier projet objet : facultés, étudiants, notes et moyennes, avec une interface graphique.||My first object-oriented project: faculties, students, marks and averages, with a graphical interface.]]</p><p class="mono" style="margin-top:8px">Python, PyQt5 &nbsp; <a href="https://github.com/sonialarab0412/gestion-universite">[[Code||Code]]</a></p></div></li>
-  </ul>
 </section>
 </main>
 

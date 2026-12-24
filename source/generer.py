@@ -53,7 +53,7 @@ def certificats():
 
 
 page = (ICI / "page.html").read_text(encoding="utf-8")
-for marque, fichier in (("LOGO", "logo.html"), ("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
+for marque, fichier in (("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
     f = ICI / fichier
     page = page.replace(f"<!--{marque}-->", f.read_text(encoding="utf-8").strip() if f.exists() else "")
 page = page.replace("<!--COURBE-->", courbe()).replace("<!--LANGUES-->", langues()).replace("<!--CERTIFICATS-->", certificats())
