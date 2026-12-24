@@ -14,6 +14,7 @@
 <link rel="icon" href="@@images/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="@@images/logo.png">
 <link rel="stylesheet" href="@@style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"clair"}catch{document.documentElement.dataset.theme="clair"}</script>
 </head>
 <body>
 <div class="page">
@@ -23,10 +24,11 @@
     <!--LOGO--><span>Sonia Larab</span>
   </a>
   <nav>
-    <a href="#projets">[[Projets||Projects]]</a>
     <a href="#parcours">[[Parcours||Background]]</a>
+    <a href="#projets">[[Projets||Projects]]</a>
     <a href="#contact">Contact</a>
-    <a class="langue" href="[[@@en/||@@]]" lang="[[en||fr]]">[[English||Français]]</a>
+    <a class="langue" href="[[@@en/||@@]]" lang="[[en||fr]]" aria-label="[[English version||Version française]]">[[EN||FR]]</a>
+    <button id="theme" type="button" aria-label="[[Passer en version sombre ou claire||Switch between dark and light]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/><g class="soleil"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></svg></button>
   </nav>
 </header>
 
@@ -53,6 +55,32 @@
     </div>
   </div>
 </div>
+
+<section id="parcours">
+  <h2>[[Parcours||Background]]</h2>
+  <ol class="etapes">
+    <li><span class="mono">[[depuis sept. 2026||since Sept 2026]]</span><div><h3>Vanderlande</h3><p>[[IT Engineering Apprentice, en alternance||IT Engineering Apprentice]]</p></div><p class="gris">[[Développement d'un assistant IA interne, de la lecture des documents à la réponse.||Development of an in-house AI assistant, from reading documents to writing answers.]]</p></li>
+    <li><span class="mono">2026 – 2027</span><div><h3>Sorbonne Université</h3><p>[[Licence 3 Informatique, parcours DANT||Third year of a bachelor's degree in computer science]]</p></div><p class="gris">[[En alternance. Programmation avancée, systèmes, réseaux, génie logiciel, science des données.||Work-study. Advanced programming, systems, networks, software engineering, data science.]]</p></li>
+    <li><span class="mono">[[juin 2026||June 2026]]</span><div><h3>[[Société mathématique de France||French Mathematical Society]]</h3><p>[[Stage d'initiation à la recherche||Introduction to research]]</p></div><p class="gris">[[Mathématiques, à Besançon.||Mathematics internship, in Besançon.]]</p></li>
+    <li><span class="mono">2024 – 2026</span><div><h3>Université Paris Cité</h3><p>[[L1 et L2 Mathématiques et Informatique||First two years in mathematics and computer science]]</p></div><p class="gris">[[18,58/20 en L1, 3e sur 352. Double licence en L2, mention Bien dans les deux.||18.58/20 in the first year, 3rd of 352. Then a double degree, with honours in both.]]</p></li>
+    <li><span class="mono">2023 – 2024</span><div><h3>ENSIA, [[Alger||Algiers]]</h3><p>[[1re année de cycle préparatoire||First preparatory year]]</p></div><p class="gris">[[École nationale supérieure en intelligence artificielle. Responsable RH du club GDG et hackathon AI Fest.||National higher school of artificial intelligence. HR lead of the GDG club, AI Fest hackathon.]]</p></li>
+    <li><span class="mono">2023</span><div><h3>[[Baccalauréat||High school diploma]]</h3><p>[[Filière mathématiques, Algérie||Mathematics track, Algeria]]</p></div><p class="gris">[[18,99/20, 5e au niveau national dans la filière.||18.99/20, 5th nationwide in the track.]]</p></li>
+  </ol>
+
+  <h2 class="suite">[[Compétences||Skills]]</h2>
+  <div class="colonnes">
+    <div><h3>[[Intelligence artificielle||Artificial intelligence]]</h3><ul><li>RAG</li><li>LlamaIndex</li><li>[[Bases vectorielles||Vector databases]]</li><li>[[API de LLM et modèles locaux||LLM APIs and local models]]</li><li>NumPy, Jupyter</li></ul></div>
+    <div><h3>[[Programmation||Programming]]</h3><ul><li>Python</li><li>Java</li><li>C, C++</li><li>R</li><li>Bash</li></ul></div>
+    <div><h3>Web</h3><ul><li>JavaScript, TypeScript</li><li>Vue.js</li><li>Node.js, Express</li><li>PostgreSQL, SQLite</li><li>HTML, CSS</li></ul></div>
+    <div><h3>[[Outils||Tools]]</h3><ul><li>Git, GitHub, GitLab</li><li>Docker</li><li>Jira, Confluence</li><li>LaTeX</li><li>Figma</li></ul></div>
+  </div>
+
+  <h2 class="suite">[[Langues||Languages]]</h2>
+  <ul class="langues"><!--LANGUES--></ul>
+
+  <h2 class="suite">Certifications</h2>
+  <ul class="certificats"><!--CERTIFICATS--></ul>
+</section>
 
 <section class="projets" id="projets">
   <h2>[[Projets||Projects]]</h2>
@@ -109,7 +137,11 @@
       <p class="mono">Vue.js, TypeScript, Node.js, Express, PostgreSQL, Docker</p>
       <p class="liens"><a href="https://github.com/sonialarab0412/planify">[[Code sur GitHub||Code on GitHub]]</a></p>
     </div>
-    <div class="cadre"><img src="@@images/planify.png" width="1500" height="1087" alt="[[L'agenda de Planify, vue de la semaine||The Planify calendar, week view]]"></div>
+    <figure class="deux">
+      <div class="cadre"><img src="@@images/planify.png" width="1500" height="900" alt="[[L'agenda, vue de la semaine||The calendar, week view]]"></div>
+      <div class="cadre"><img src="@@images/planify-reservation.png" width="1360" height="816" alt="[[La page publique où l'on choisit un créneau||The public page where people pick a slot]]"></div>
+      <figcaption>[[Captures de l'application : l'agenda, puis la page de réservation.||Screenshots of the app: the calendar, then the booking page.]]</figcaption>
+    </figure>
   </article>
 
   <article class="projet">
@@ -119,7 +151,7 @@
       <p class="mono">Java, [[propagation de contraintes||constraint propagation]]</p>
       <p class="liens"><a href="https://github.com/sonialarab0412/mots-croises">[[Code sur GitHub||Code on GitHub]]</a></p>
     </div>
-    <img src="@@images/mots-croises.svg" width="602" height="602" style="max-width:520px;width:100%;height:auto" alt="[[Grille de mots croisés remplie par le programme||Crossword grid filled by the program]]">
+    <!--GRILLE-->
   </article>
 
   <article class="projet">
@@ -140,47 +172,20 @@
     <li><h3>[[TP de programmation objet||Object-oriented programming labs]]</h3><div><p>[[Expressions mathématiques qui se dérivent et se simplifient toutes seules, et multi-ensembles.||Mathematical expressions that differentiate and simplify themselves, and multisets.]]</p><p class="mono" style="margin-top:8px">Java, JUnit &nbsp; <a href="https://github.com/sonialarab0412/tp-java-poo">Code</a></p></div></li>
   </ul>
 </section>
-
-<section id="parcours" class="parcours">
-  <div>
-    <h2 style="margin-bottom:36px">[[Parcours||Background]]</h2>
-    <div class="bloc"><h3>[[Compétences||Skills]]</h3>
-      <p>Python, Java, C, C++, JavaScript, TypeScript, R, Bash</p>
-      <p>RAG, LlamaIndex, [[bases vectorielles, API de LLM||vector databases, LLM APIs]], NumPy, Jupyter, PostgreSQL</p>
-      <p>Vue.js, Node.js, Express, HTML, CSS</p>
-      <p>Git, Docker, Jira, Confluence, LaTeX, Figma</p></div>
-    <div class="bloc"><h3>[[Langues||Languages]]</h3><p>[[Arabe et kabyle (C2), français et anglais (C1), turc (B1)||Arabic and Kabyle (C2), French and English (C1), Turkish (B1)]]</p></div>
-    <div class="bloc"><h3>Certifications</h3>
-      <p>AI Foundations <span class="gris">OpenAI, 2026</span></p>
-      <p>Programming with Python <span class="gris">BrainerX, 2024</span></p>
-      <p>HTML5 [[et||and]] CSS3 <span class="gris">Udemy, 2024</span></p>
-      <p>Website creation <span class="gris">Udemy, 2024</span></p>
-      <p>Computer science basics <span class="gris">BrainerX, 2023</span></p></div>
-  </div>
-  <ol class="etapes" style="list-style:none;margin:0;padding:0">
-    <li><span class="mono">[[depuis sept. 2026||since Sept 2026]]</span><div><h3>Vanderlande</h3><p class="gris">[[IT Engineering Apprentice, en alternance||IT Engineering Apprentice]]</p></div></li>
-    <li><span class="mono">2026 – 2027</span><div><h3>Sorbonne Université</h3><p class="gris">[[Licence 3 Informatique, parcours DANT, en alternance||Third year of a bachelor's degree in computer science, work-study]]</p></div></li>
-    <li><span class="mono">[[juin 2026||June 2026]]</span><div><h3>[[Stage d'initiation à la recherche||Introduction to research]]</h3><p class="gris">[[Mathématiques, avec la SMF, à Besançon||Mathematics internship, with the French Mathematical Society, in Besançon]]</p></div></li>
-    <li><span class="mono">2024 – 2026</span><div><h3>Université Paris Cité</h3><p class="gris">[[L1 et L2 mathématiques et informatique. 18,58/20 en L1 (3e sur 352), puis mention Bien dans les deux licences.||First two years in mathematics and computer science. 18.58/20 in the first year (3rd of 352), then honours in both degrees.]]</p></div></li>
-    <li><span class="mono">2023 – 2024</span><div><h3>ENSIA, [[Alger||Algiers]]</h3><p class="gris">[[École nationale supérieure en intelligence artificielle. Responsable RH du club GDG, hackathon AI Fest.||National higher school of artificial intelligence. HR lead of the GDG club, AI Fest hackathon.]]</p></div></li>
-    <li><span class="mono">2023</span><div><h3>[[Baccalauréat mathématiques||High school diploma in mathematics]]</h3><p class="gris">[[18,99/20, 5e au niveau national dans la filière, en Algérie||18.99/20, 5th nationwide in the mathematics track, in Algeria]]</p></div></li>
-  </ol>
-</section>
 </main>
 
-<footer class="contact" id="contact">
-  <img class="photo" src="@@images/sonia.jpg" width="264" height="264" alt="[[Portrait de Sonia Larab||Portrait of Sonia Larab]]">
-  <div>
-    <a class="mail" href="mailto:sonia.larab@outlook.fr">sonia.larab@outlook.fr</a>
-    <ul>
-      <li><a href="https://github.com/sonialarab0412">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/sonia-larab-080639292/">LinkedIn</a></li>
-      <li><a href="@@cv-sonia-larab.pdf">CV</a></li>
-      <li><a href="https://github.com/sonialarab0412/sonialarab0412.github.io">[[Code de ce site||Source of this site]]</a></li>
-    </ul>
-  </div>
+<footer id="contact">
+  <h2>Contact</h2>
+  <dl>
+    <div><dt>E-mail</dt><dd><a href="mailto:sonia.larab@outlook.fr">sonia.larab@outlook.fr</a></dd><dd><button class="bouton" id="copier" type="button" data-fait="[[Copié||Copied]]">[[Copier||Copy]]</button></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sonia-larab-080639292/">linkedin.com/in/sonia-larab-080639292</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/sonialarab0412">github.com/sonialarab0412</a></dd></div>
+    <div><dt>CV</dt><dd><a href="@@cv-sonia-larab.pdf">[[Télécharger en PDF||Download the PDF (in French)]]</a></dd></div>
+  </dl>
+  <p class="fin"><span>Sonia Larab, 2026</span><a href="https://github.com/sonialarab0412/sonialarab0412.github.io">[[Code de ce site||Source of this site]]</a></p>
 </footer>
 </div>
+<script src="@@js/page.js"></script>
 <script src="@@js/modele.js"></script>
 <script src="@@js/reseau.js"></script>
 <script src="@@js/exemples.js"></script>

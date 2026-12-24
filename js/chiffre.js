@@ -73,6 +73,6 @@
   ecran.addEventListener("pointerup", () => { avant = null; });
   document.getElementById("effacer").addEventListener("click", () => { neuf = false; vider(); });
   document.getElementById("exemple").addEventListener("click", () => { neuf = true; montre = exemples[suivant]; suivant = (suivant + 7) % 10; peindre(); lire(montre); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", peindre);
+  addEventListener("theme", peindre);
   peindre(); lire(montre);
 }

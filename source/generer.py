@@ -25,11 +25,39 @@ def courbe():
     return f'<svg class="courbe" viewBox="0 0 410 284" role="img" aria-label="[[De 2024 à 2026, les candidatures passent de 121 053 à 204 913 et les places de 6 150 à 6 368||From 2024 to 2026, applications went from 121,053 to 204,913 and places from 6,150 to 6,368]]"><line class="axe" x1="14" x2="286" y1="252" y2="252"/>{traces}{annees}</svg>'
 
 
+# (langue, niveau européen, explication)
+LANGUES = [
+    ("[[Kabyle||Kabyle]]", "C2", "[[Maîtrise||Mastery]]"), ("[[Arabe||Arabic]]", "C2", "[[Maîtrise||Mastery]]"),
+    ("[[Français||French]]", "C1", "[[Courant||Fluent]]"), ("[[Anglais||English]]", "C1", "[[Courant||Fluent]]"), ("[[Turc||Turkish]]", "B1", "[[Intermédiaire||Intermediate]]"),
+]
+# (titre, organisme, date, lien du certificat)
+CERTIFICATS = [
+    ("AI Foundations", "OpenAI", "[[décembre 2026||December 2026]]", "https://oaiacademy.credential.net/62ce2f90-4806-407e-99fd-e03856a6733d"),
+    ("HTML5 et CSS3 : La Formation Complète", "Udemy", "[[juillet 2024||July 2024]]", "https://www.udemy.com/certificate/UC-462244a8-190e-4d2f-910f-4992d0303ba1/"),
+    ("Website Creation: Start learning from the beginning", "Udemy", "[[juillet 2024||July 2024]]", "https://www.udemy.com/certificate/UC-02b5b556-ed9b-459d-b772-28ed370ae01d/"),
+    ("Programming with Python", "BrainerX", "[[juin 2024||June 2024]]", "@@certificats/brainerx-python.pdf"),
+    ("Computer science basics", "BrainerX", "[[septembre 2023||September 2023]]", "@@certificats/brainerx-informatique.pdf"),
+]
+NIVEAUX = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+
+def langues():
+    barre = lambda niveau: "".join(f'<i{" class=oui" if NIVEAUX.index(n) <= NIVEAUX.index(niveau) else ""}></i>' for n in NIVEAUX)
+    return "".join(f'<li><h3>{nom}</h3><div class="barre" aria-hidden="true">{barre(n)}</div><p><b>{n}</b> {mot}</p></li>' for nom, n, mot in LANGUES)
+
+
+def certificats():
+    return "".join(
+        f'<li><div><h3>{titre}</h3><p class="gris">{qui}</p></div><span class="mono">{date}</span><a href="{lien}">[[Voir le certificat||View certificate]]</a></li>'
+        for titre, qui, date, lien in CERTIFICATS)
+
+
 page = (ICI / "page.html").read_text(encoding="utf-8")
 for marque, fichier in (("LOGO", "logo.html"), ("RATES", "rates.html"), ("RESTAURANT", "restaurant.html")):
     f = ICI / fichier
     page = page.replace(f"<!--{marque}-->", f.read_text(encoding="utf-8").strip() if f.exists() else "")
-page = page.replace("<!--COURBE-->", courbe())
+page = page.replace("<!--COURBE-->", courbe()).replace("<!--LANGUES-->", langues()).replace("<!--CERTIFICATS-->", certificats())
+page = page.replace("<!--GRILLE-->", re.sub(r"<style>.*?</style>", "", (SITE / "images/mots-croises.svg").read_text(encoding="utf-8")).replace("<svg", '<svg class="grille"', 1))
 
 for langue, racine, sortie in ((1, "", "index.html"), (2, "../", "en/index.html")):
     # Apostrophes courbes, et espaces insécables devant la ponctuation française
